@@ -53,7 +53,7 @@ def main():
                 f"<h2>{s_head}</h2>"
                 f"<p>{s_body}</p>"
                 f'<figure class="fig-box">'
-                f'<img src="{SITE_URL}{fig_img}" alt="{s_head}" loading="lazy" />'
+                f'<img src="..{fig_img}" alt="{s_head}" loading="lazy" />'
                 f"<figcaption>{cat_names.get(cat, cat)} ({fig_img})</figcaption>"
                 f"</figure>"
             )
@@ -68,11 +68,12 @@ def main():
             )
 
         art_url = f"{SITE_URL}/{cat}/{slug}.html"
+        rel_art_url = f"{cat}/{slug}.html"
         art_body = (
             f'<article class="article-box">'
-            f'<div class="meta"><a href="{SITE_URL}/{cat}/">{cat_names.get(cat, cat)}</a> · {read_t} · {date.today().isoformat()}</div>'
+            f'<div class="meta"><a href="../{cat}/">{cat_names.get(cat, cat)}</a> · {read_t} · {date.today().isoformat()}</div>'
             f"<h1>{title}</h1>"
-            f'<img class="cover-img" src="{SITE_URL}{cover_img}" alt="{title}" />'
+            f'<img class="cover-img" src="..{cover_img}" alt="{title}" />'
             f'<div class="intro-note"><h3>\uc8fc\uc81c \uac1c\uc694 \ubc0f \uc9c4\uc785 \uc548\ub0b4</h3><p>{intro}</p></div>'
             + "".join(sec_html)
             + "<h2>Q&A</h2>"
@@ -84,7 +85,7 @@ def main():
         out_dir = os.path.join(DIST_DIR, cat)
         os.makedirs(out_dir, exist_ok=True)
         with open(os.path.join(out_dir, f"{slug}.html"), "w", encoding="utf-8") as f:
-            f.write(render_page(f"{title} | {SITE_TITLE}", summary, art_body, art_url, active=cat))
+            f.write(render_page(f"{title} | {SITE_TITLE}", summary, art_body, art_url, active=cat, base="../"))
 
         enriched.append({
             "slug": slug,
@@ -94,6 +95,7 @@ def main():
             "read": read_t,
             "cover": cover_img,
             "url": art_url,
+            "rel_url": rel_art_url,
         })
 
     slides = []
@@ -103,9 +105,9 @@ def main():
         act = " active" if idx == 0 else ""
         slides.append(
             f'<div class="slide-item{act}">'
-            f'<img src="{SITE_URL}{s_img}" alt="{a["title"]}" />'
+            f'<img src=".{s_img}" alt="{a["title"]}" />'
             f'<div class="slide-info"><div class="meta">{cat_names.get(a["cat"], a["cat"])}</div>'
-            f'<h2><a href="{a["url"]}">{a["title"]}</a></h2></div>'
+            f'<h2><a href="{a["rel_url"]}">{a["title"]}</a></h2></div>'
             f"</div>"
         )
 
@@ -113,12 +115,12 @@ def main():
     for a in enriched:
         cards.append(
             f'<article class="post-card">'
-            f'<img src="{SITE_URL}{a["cover"]}" alt="{a["title"]}" loading="lazy" />'
+            f'<img src=".{a["cover"]}" alt="{a["title"]}" loading="lazy" />'
             f'<div class="post-body"><div>'
             f'<div class="meta">{cat_names.get(a["cat"], a["cat"])} · {a["read"]}</div>'
-            f'<h3><a href="{a["url"]}">{a["title"]}</a></h3>'
+            f'<h3><a href="{a["rel_url"]}">{a["title"]}</a></h3>'
             f"<p>{a['summary']}</p>"
-            f'</div><div><a href="{a["url"]}">\uc790\uc138\ud788 \ubcf4\uae30 \u2192</a></div></div>'
+            f'</div><div><a href="{a["rel_url"]}">\uc790\uc138\ud788 \ubcf4\uae30 \u2192</a></div></div>'
             f"</article>"
         )
 
@@ -157,10 +159,10 @@ def main():
     for slug, label in NAV_CATS:
         sub_arts = [x for x in enriched if x["cat"] == slug]
         sub_cards = "".join(
-            f'<article class="post-card"><img src="{SITE_URL}{x["cover"]}" alt="{x["title"]}" loading="lazy" />'
+            f'<article class="post-card"><img src="..{x["cover"]}" alt="{x["title"]}" loading="lazy" />'
             f'<div class="post-body"><div><div class="meta">{x["read"]}</div>'
-            f'<h3><a href="{x["url"]}">{x["title"]}</a></h3><p>{x["summary"]}</p></div>'
-            f'<div><a href="{x["url"]}">\uc790\uc138\ud788 \ubcf4\uae30 \u2192</a></div></div></article>'
+            f'<h3><a href="../{x["rel_url"]}">{x["title"]}</a></h3><p>{x["summary"]}</p></div>'
+            f'<div><a href="../{x["rel_url"]}">\uc790\uc138\ud788 \ubcf4\uae30 \u2192</a></div></div></article>'
             for x in sub_arts
         )
         sub_body = (
@@ -171,7 +173,7 @@ def main():
         sub_dir = os.path.join(DIST_DIR, slug)
         os.makedirs(sub_dir, exist_ok=True)
         with open(os.path.join(sub_dir, "index.html"), "w", encoding="utf-8") as f:
-            f.write(render_page(f"{label} | {SITE_TITLE}", SITE_DESC, sub_body, f"{SITE_URL}/{slug}/", active=slug))
+            f.write(render_page(f"{label} | {SITE_TITLE}", SITE_DESC, sub_body, f"{SITE_URL}/{slug}/", active=slug, base="../"))
 
     urls = [f"{SITE_URL}/"] + [f"{SITE_URL}/{s}/" for s, _ in NAV_CATS] + [x["url"] for x in enriched]
     sm_xml = "\n".join(f"  <url><loc>{u}</loc><lastmod>{date.today().isoformat()}</lastmod></url>" for u in urls)

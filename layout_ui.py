@@ -7,12 +7,12 @@ NAV_CATS = [
     ("safety", "\uc548\uc804 \uc774\uc6a9 \u00b7 \uc790\uae08\uad00\ub9ac"),
 ]
 
-def render_page(title, desc, body_html, canonical, active="home"):
+def render_page(title, desc, body_html, canonical, active="home", base="./"):
     _ui_v0 = ' class="active"' if active == "home" else "" 
-    links = [f'<a href="{SITE_URL}/"{_ui_v0}>\uc804\uccb4 \uac00\uc774\ub4dc</a>']
+    links = [f'<a href="{base}"{_ui_v0}>\uc804\uccb4 \uac00\uc774\ub4dc</a>']
     for slug, label in NAV_CATS:
         cls = ' class="active"' if active == slug else ""
-        links.append(f'<a href="{SITE_URL}/{slug}/"{cls}>{label}</a>')
+        links.append(f'<a href="{base}{slug}/"{cls}>{label}</a>')
     nav_html = "\n      ".join(links)
 
     return f"""<!DOCTYPE html>
@@ -326,7 +326,7 @@ def render_page(title, desc, body_html, canonical, active="home"):
 
   <header>
     <div class="nav-wrap">
-      <a class="logo" href="{SITE_URL}/">{SITE_TITLE}</a>
+      <a class="logo" href="{base}">{SITE_TITLE}</a>
       <nav class="nav-links">
         {nav_html}
       </nav>
