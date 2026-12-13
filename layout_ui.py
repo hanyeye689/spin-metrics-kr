@@ -8,7 +8,8 @@ NAV_CATS = [
 ]
 
 def render_page(title, desc, body_html, canonical, active="home"):
-    links = [f'<a href="{SITE_URL}/"{ " class="active"" if active == "home" else "" }>\uc804\uccb4 \uac00\uc774\ub4dc</a>']
+    _ui_v0 = ' class="active"' if active == "home" else "" 
+    links = [f'<a href="{SITE_URL}/"{_ui_v0}>\uc804\uccb4 \uac00\uc774\ub4dc</a>']
     for slug, label in NAV_CATS:
         cls = ' class="active"' if active == slug else ""
         links.append(f'<a href="{SITE_URL}/{slug}/"{cls}>{label}</a>')
