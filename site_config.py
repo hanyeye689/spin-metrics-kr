@@ -1,23 +1,25 @@
+import re
 import os
 import random
 
-DEFAULT_SITE_URL = "https://hanyeye689.github.io/spin-metrics-kr"
+DEFAULT_SITE_URL = "https://spin-metrics-kr.pages.dev"
 
 def _resolve_site_url() -> str:
-    # 1. Cloudflare Pages 构建时自带 CF_PAGES_URL 或 CF_PAGES_BRANCH
+    site_url = os.environ.get("SITE_URL", "").strip()
+    if site_url:
+        return site_url.rstrip("/")
     cf_url = os.environ.get("CF_PAGES_URL", "").strip()
     if cf_url:
+        m = re.match(r"^https://[0-9a-f]{8}\.([^/]+\.pages\.dev)$", cf_url.rstrip("/"))
+        if m:
+            return f"https://{m.group(1)}"
         return cf_url.rstrip("/")
-
-    # 2. Vercel 构建时自带 VERCEL_URL 或 VERCEL_PROJECT_PRODUCTION_URL
     vercel_prod = os.environ.get("VERCEL_PROJECT_PRODUCTION_URL", "").strip()
     if vercel_prod:
         return f"https://{vercel_prod.rstrip('/')}"
     vercel_url = os.environ.get("VERCEL_URL", "").strip()
     if vercel_url:
         return f"https://{vercel_url.rstrip('/')}"
-
-    # 3. 其余情况（如 GitHub Actions 或本地）保持原有默认地址
     return DEFAULT_SITE_URL.rstrip("/")
 
 SITE_URL = _resolve_site_url()
