@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hanyeye689.github.io/spin-metrics-kr/sitemap.xml
