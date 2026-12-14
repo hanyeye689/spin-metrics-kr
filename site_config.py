@@ -1,8 +1,8 @@
-import re
+﻿import re
 import os
 import random
 
-DEFAULT_SITE_URL = "https://spin-metrics-kr.pages.dev"
+DEFAULT_SITE_URL = "https://hanyeye689.github.io/spin-metrics-kr"
 
 def _resolve_site_url() -> str:
     site_url = os.environ.get("SITE_URL", "").strip()
