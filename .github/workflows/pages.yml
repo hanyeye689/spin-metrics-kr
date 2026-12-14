@@ -1,4 +1,4 @@
-name: Deploy spin-metrics-kr to GitHub Pages
+﻿name: Deploy spin-metrics-kr to GitHub Pages
 
 on:
   push:
